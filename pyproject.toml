@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aria"
+version = "0.1.0"
+description = "آریا | Aria — هسته نرم‌افزاری رابط کاربری و کنترل ربات سایبر-فیزیکی"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "امیرمحمد محمدهاشمی" }]
+license = { text = "Proprietary" }
+dependencies = [
+    "PySide6>=6.6",
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5",
+    "pytest>=8.0",
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+aria = "aria.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
